@@ -216,7 +216,7 @@ mesonet_use_list_specificHumidity: true
 mesonet_use_list_stationPressure: true
 mesonet_gsd_sfcobs_uselist: gsd_sfcobs_uselist.txt
 mesonet_gsd_sfcobs_provider: gsd_sfcobs_provider.txt
-max_pool_size: 80
+max_pool_size: 4
 write_multiple_files: false
 
 observations:
@@ -308,18 +308,21 @@ observations:
 #- satwnd_winds_247_273
 
 # SatRad
-#- abi_g16
-#- abi_g18
-#- amsua_n19
-#- amsua_metop-b
-#- amsua_metop-c
-#- atms_npp
-#- atms_n20
-#- atms_n21
-#- cris-fsr_n20
-#- cris-fsr_n21
-#- iasi_metop-b
-#- iasi_metop-c
+- abi_g16
+- abi_g18
+- amsua_n19
+- amsua_metop-b
+- amsua_metop-c
+- atms_npp
+- atms_n20
+- atms_n21
+- cris-fsr_n20
+- cris-fsr_n21
+- iasi_metop-b
+- iasi_metop-c
+- mhs_n19
+- mhs_metop-b
+- mhs_metop-c
 
 # Radar
 #- mrms_refl
@@ -402,16 +405,16 @@ iuse_satwnd_winds_246_273: accept
 iuse_satwnd_winds_247_273: accept
 
 # SatRad
-iuse_abi_g16: passivate
-iuse_abi_g18: passivate
-iuse_amsua_n19: passivate
-iuse_amsua_metop-b: passivate
-iuse_amsua_metop-c: passivate
-iuse_atms_npp: passivate
-iuse_atms_n20: passivate
-iuse_atms_n21: passivate
-iuse_cris-fsr_n20: passivate
-iuse_cris-fsr_n21: passivate
+iuse_abi_g16: accept
+iuse_abi_g18: accept
+iuse_amsua_n19: accept
+iuse_amsua_metop-b: accept
+iuse_amsua_metop-c: accept
+iuse_atms_npp: accept
+iuse_atms_n20: accept
+iuse_atms_n21: accept
+iuse_cris-fsr_n20: accept
+iuse_cris-fsr_n21: accept
 
 # Radar
 iuse_mrms_refl: accept
