@@ -424,47 +424,39 @@ fi
 # Apply the UPP aerosol layer bounds correction before compiling UPP.
 if [ "${BUILD_WORKAROUND}" = true ] && [ "${BUILD_UPP}" = "on" ]; then
   printf "... copying UPP aerosol layer workaround source ...\n"
-  cp "${SORC_DIR}/_workaround_/upp/MDLFLD.f" \
-     "${SORC_DIR}/UPP/sorc/ncep_post.fd/MDLFLD.f"
+  cp "${SORC_DIR}/_workaround_/upp/MDLFLD.f" "${SORC_DIR}/UPP/sorc/ncep_post.fd/MDLFLD.f"
 fi
 
 # Apply the development workarounds that are carried with this branch. These
 # are intentionally opt-in and are applied after external checkout.
 if [ "${BUILD_WORKAROUND}" = true ] && [ "${BUILD_RDASAPP}" = "on" ]; then
   printf "... copying RDASApp workaround codes ...\n"
-  cp "${SORC_DIR}/_workaround_/gsibec/constants.f90" \
-     "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/constants.f90"
-  cp "${SORC_DIR}/_workaround_/gsibec/mod_fv3_lola.f90" \
-     "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/mod_fv3_lola.f90"
-  cp "${SORC_DIR}/_workaround_/gsibec/gsimod.F90" \
-     "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/gsimod.F90"
+  #cp "${SORC_DIR}/_workaround_/gsibec/constants.f90" "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/constants.f90"
+  cp "${SORC_DIR}/_workaround_/gsibec/mod_fv3_lola.f90" "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/mod_fv3_lola.f90"
+  #cp "${SORC_DIR}/_workaround_/gsibec/gsimod.F90" "${SORC_DIR}/RDASApp/sorc/gsibec/src/gsibec/gsi/gsimod.F90"
   # JEDI reads this template from parm/jedi, so overwrite that runtime template with the full workaround file.
   mkdir -p "${HOME_DIR}/parm/jedi"
-  cp "${SORC_DIR}/_workaround_/parm/jedi/rdas-atmosphere-templates-fv3_c13.yaml" \
-     "${HOME_DIR}/parm/jedi/rdas-atmosphere-templates-fv3_c13.yaml"
+  cp "${SORC_DIR}/_workaround_/parm/jedi/rdas-atmosphere-templates-fv3_c13.yaml" "${HOME_DIR}/parm/jedi/rdas-atmosphere-templates-fv3_c13.yaml"
 fi
 
 # Apply the optional GSI 3DVAR script overlay after checkout, which may replace workflow sources.
 if [ "${BUILD_WORKAROUND}" = true ]; then
   printf "... copying GSI 3DVAR workaround script ...\n"
-  cp "${SORC_DIR}/_workaround_/scripts/exrrfs_analysis_gsi.sh" \
-     "${HOME_DIR}/scripts/exrrfs_analysis_gsi.sh"
+  cp "${SORC_DIR}/_workaround_/scripts/exrrfs_analysis_gsi.sh" "${HOME_DIR}/scripts/exrrfs_analysis_gsi.sh"
 fi
 
 
 # Apply the GSI qmin source overlay only when this build includes GSI.
-if [ "${BUILD_WORKAROUND}" = true ] && [ "${BUILD_GSI}" = "on" ]; then
-  printf "... copying GSI qmin workaround source ...\n"
-  cp "${SORC_DIR}/_workaround_/gsi/constants.f90" \
-     "${SORC_DIR}/gsi/src/gsi/constants.f90"
-fi
+#if [ "${BUILD_WORKAROUND}" = true ] && [ "${BUILD_GSI}" = "on" ]; then
+#  printf "... copying GSI qmin workaround source ...\n"
+#  cp "${SORC_DIR}/_workaround_/gsi/constants.f90" "${SORC_DIR}/gsi/src/gsi/constants.f90"
+#fi
 
 # Stage the runtime GSI convinfo workaround for retros.
 if [ "${BUILD_WORKAROUND}" = true ]; then
   printf "... staging GSI convinfo workaround ...\n"
   mkdir -p "${HOME_DIR}/fix/gsi"
-  cp --remove-destination "${SORC_DIR}/_workaround_/fix/gsi/convinfo.rrfs" \
-     "${HOME_DIR}/fix/gsi/convinfo.rrfs"
+  cp --remove-destination "${SORC_DIR}/_workaround_/fix/gsi/convinfo.rrfs" "${HOME_DIR}/fix/gsi/convinfo.rrfs"
 fi
 
 # Patch ufs-weather-model for Ursa's oneAPI 2024 compilers (icx, no classic icc; ifort 2021.13).
