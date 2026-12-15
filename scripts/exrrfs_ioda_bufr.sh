@@ -160,6 +160,9 @@ fi
 copy_obs_file satwnd  satwndbufr
 copy_obs_file gsrcsr  abibufr
 copy_obs_file atms    atmsbufr
+# Use the same optional EARS and DBNet dumps and local names as GSI.
+copy_obs_file esatms  atmsbufrears
+copy_obs_file atmsdb  atmsbufr_db
 copy_obs_file crisf4  crisfsbufr
 copy_obs_file 1bamua  1bamsuabufr
 copy_obs_file esamua  esamsuabufr
@@ -295,7 +298,14 @@ cpreq "${PARM_IODACONV}/bufr_atms_mapping.yaml" .
 input_file="atmsbufr"
 output_file="ioda_atms_{splits/satId}.nc"
 yaml="bufr_atms_mapping.yaml"
-if [[ -f "${input_file}" ]]; then
+# Merge available feeds before spatial averaging, even if the normal dump
+# is absent. Preserve the original converter for normal-only cycles.
+if [[ -s atmsbufrears || -s atmsbufr_db ]]; then
+  export pgm="bufr2ioda_atms.py"
+  python3 "${RDASAPP_DIR}/rrfs-test/IODA/python/${pgm}" "${yaml}" "${output_file}" \
+    --atms "${input_file}" --esatms atmsbufrears --atmsdb atmsbufr_db >> "${pgmout}"
+  export err=$?; err_chk
+elif [[ -s "${input_file}" ]]; then
   export pgm="bufr2netcdf.x"
   "${EXECrrfs}"/bufr2netcdf.x "${input_file}" "${yaml}" "${output_file}"
   export err=$?; err_chk

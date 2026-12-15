@@ -310,6 +310,7 @@ observations:
 # SatRad
 - abi_g16
 - abi_g18
+- amsua_n18
 - amsua_n19
 - amsua_metop-b
 - amsua_metop-c
@@ -407,6 +408,7 @@ iuse_satwnd_winds_247_273: accept
 # SatRad
 iuse_abi_g16: accept
 iuse_abi_g18: accept
+iuse_amsua_n18: accept
 iuse_amsua_n19: accept
 iuse_amsua_metop-b: accept
 iuse_amsua_metop-c: accept
