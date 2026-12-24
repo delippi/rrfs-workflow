@@ -165,7 +165,7 @@ RUN_UPDATE_BC=${RUN_UPDATE_BC:-FALSE}  # boundary update and soil adjustment (DO
 RUN_GSIDIAG=${RUN_GSIDIAG:-TRUE}  # offline GSI diagnostics (DO_GSIDIAG_OFFLINE)
 RUN_LIGHTNING=${RUN_LIGHTNING:-FALSE}  # GLM flash extent density and DA (DO_GLM_FED_DA)
 DO_RADDA=${DO_RADDA:-FALSE}  # satellite radiance DA
-DO_RADDA=TRUE  # satellite radiance DA
+#DO_RADDA=TRUE  # satellite radiance DA
 RUN_RADAR=${RUN_RADAR:-FALSE}  # radar DA
 # Match GSI observation selection to radar processing unless the experiment sets OB_TYPE directly.
 if [ -z "${OB_TYPE:-}" ]; then
