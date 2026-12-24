@@ -399,9 +399,10 @@ subroutine setupq(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_diagsav
            ! A fixed station can report a different pressure at each time.
            if (duplogic .and. data(ipres,k) /= data(ipres,l)) then
               itype = ictype(nint(data(ikxx,k)))
-              duplogic = l_closeobs .and. any(itype == [181,187,188]) .and. &
+              duplogic = l_closeobs .and. any(itype == [180,181,187,188]) .and. &
                          ictype(nint(data(ikxx,l))) == itype .and. &
                          transfer(data(id,k),station_id) /= ' ' .and. &
+                         (itype /= 180 .or. adjustl(transfer(data(id,k),station_id)) /= 'SHIP') .and. &
                          transfer(data(id,k),station_id) == transfer(data(id,l),station_id)
            end if
         end if
