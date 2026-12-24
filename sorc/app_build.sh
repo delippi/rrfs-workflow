@@ -452,10 +452,11 @@ fi
 #  cp "${SORC_DIR}/_workaround_/gsi/constants.f90" "${SORC_DIR}/gsi/src/gsi/constants.f90"
 #fi
 
-# Apply the land surface duplicate checks for GSI db90edf.
+# Apply the land surface duplicate checks and aircraft reject-list fix for GSI db90edf.
 if [ "${BUILD_WORKAROUND}" = true ] && [ "${BUILD_GSI}" = "on" ]; then
-  printf "... copying GSI surface duplicate check workaround sources ...\n"
-  cp "${SORC_DIR}/_workaround_/gsi/setupt.f90" \
+  printf "... copying GSI surface duplicate check and aircraft reject-list workarounds ...\n"
+  cp "${SORC_DIR}/_workaround_/gsi/aircraftobsqc.f90" \
+     "${SORC_DIR}/_workaround_/gsi/setupt.f90" \
      "${SORC_DIR}/_workaround_/gsi/setupq.f90" \
      "${SORC_DIR}/_workaround_/gsi/setupw.f90" \
      "${SORC_DIR}/gsi/src/gsi/"
