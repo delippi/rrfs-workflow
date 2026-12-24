@@ -278,6 +278,7 @@ observations:
 
 # Remote
 #- gnss_zenithTotalDelay
+- gpsipw_totalPrecipitableWater_153
 
 # Meteosat / EUMETSAT satelliteIdentifier 56
 #- satwnd_winds_243_56
@@ -308,22 +309,22 @@ observations:
 #- satwnd_winds_247_273
 
 # SatRad
-- abi_g16
-- abi_g18
-- amsua_n18
-- amsua_n19
-- amsua_metop-b
-- amsua_metop-c
-- atms_npp
-- atms_n20
-- atms_n21
-- cris-fsr_n20
-- cris-fsr_n21
-- iasi_metop-b
-- iasi_metop-c
-- mhs_n19
-- mhs_metop-b
-- mhs_metop-c
+#- abi_g16
+#- abi_g18
+#- amsua_n18
+#- amsua_n19
+#- amsua_metop-b
+#- amsua_metop-c
+#- atms_npp
+#- atms_n20
+#- atms_n21
+#- cris-fsr_n20
+#- cris-fsr_n21
+#- iasi_metop-b
+#- iasi_metop-c
+#- mhs_n19
+#- mhs_metop-b
+#- mhs_metop-c
 
 # Radar
 #- mrms_refl
@@ -388,6 +389,7 @@ iuse_sfcshp_winds_284: accept
 
 # Remote
 iuse_gnss_zenithTotalDelay: accept
+iuse_gpsipw_totalPrecipitableWater_153: accept
 iuse_satwnd_winds_243_56: accept
 iuse_satwnd_winds_253_56: accept
 iuse_satwnd_winds_243_57: accept
