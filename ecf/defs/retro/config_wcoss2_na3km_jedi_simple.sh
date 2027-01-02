@@ -108,6 +108,7 @@ FIX_RRFS_DIR=${FIX_RRFS_DIR:-/lfs/h1/ops/prod/packages/rrfs.v1.0.29/fix}
 FIX_RRFS_SHARED=${FIX_RRFS_SHARED:-/lfs/h2/emc/lam/noscrub/emc.lam/FIX_RRFS}
 # staged upstream data in NCO COM/DCOM layout (see make_links.sh in that directory)
 RETRO_DATA_ROOT=${RETRO_DATA_ROOT:-/lfs/h2/emc/lam/noscrub/samuel.degelia/RRFS_RETRO_DATA_NCO}
+RETRO_OBSPROC_VER=${RETRO_OBSPROC_VER:-v1.2}
 DOMAIN=${DOMAIN:-RRFS_NA_3km}
 
 # ---------------------------------------------------------------------------------------------
@@ -147,7 +148,7 @@ DO_LONG_FORECAST=${DO_LONG_FORECAST:-TRUE}
 DO_SPINUP=${DO_SPINUP:-FALSE}
 DET_COLD_START_HRS=${DET_COLD_START_HRS:-"03 15"}
 EXTRN_MDL_ICS_OFFSET_HRS=${EXTRN_MDL_ICS_OFFSET_HRS:-3}
-GFS_FILE_FMT_ICS=${GFS_FILE_FMT_ICS:-}
+GFS_FILE_FMT_ICS=${GFS_FILE_FMT_ICS:-grib2}
 DO_SURFACE_CYCLE=${DO_SURFACE_CYCLE:-TRUE}
 # Forecast lengths in hours for hourly and 00, 06, 12, and 18z cycles. Three hours is the
 # minimum for warm starts from the previous three cycles.
@@ -207,7 +208,7 @@ EXT_SONDE=${EXT_SONDE:-TRUE}
 NNODES_ANALYSIS_JEDI=${NNODES_ANALYSIS_JEDI:-25}
 PPN_ANALYSIS_JEDI=${PPN_ANALYSIS_JEDI:-64}
 TPP_ANALYSIS_JEDI=${TPP_ANALYSIS_JEDI:-1}
-WALLTIME_ANALYSIS_JEDI=${WALLTIME_ANALYSIS_JEDI:-00:50:00}
+WALLTIME_ANALYSIS_JEDI=${WALLTIME_ANALYSIS_JEDI:-02:00:00}
 # JEDI EnKF. DA_SYSTEM_ENKF picks which EnKF analysis runs, GSI or JEDI (GETKF), independent of
 # DA_SYSTEM_DET; the rest are read only when it is JEDI. setup_retro_links.sh writes them into
 # enkf/workflow.conf.

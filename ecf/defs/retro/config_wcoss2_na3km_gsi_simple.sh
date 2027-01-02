@@ -151,7 +151,7 @@ DO_LONG_FORECAST=${DO_LONG_FORECAST:-TRUE}
 DO_SPINUP=${DO_SPINUP:-FALSE}
 DET_COLD_START_HRS=${DET_COLD_START_HRS:-"03 15"}
 EXTRN_MDL_ICS_OFFSET_HRS=${EXTRN_MDL_ICS_OFFSET_HRS:-3}
-GFS_FILE_FMT_ICS=${GFS_FILE_FMT_ICS:-}
+GFS_FILE_FMT_ICS=${GFS_FILE_FMT_ICS:-grib2}
 DO_SURFACE_CYCLE=${DO_SURFACE_CYCLE:-TRUE}
 # Forecast lengths in hours for hourly and 00, 06, 12, and 18z cycles. Three hours is the
 # minimum for warm starts from the previous three cycles.
